@@ -124,6 +124,35 @@ describe("getModel AI Gateway routing", () => {
     });
   });
 
+  it("runs GPT-5.6 Sol at max reasoning effort through an Azure-compatible endpoint", async () => {
+    const handle = getModel(env({ CF_AI_GATEWAY: undefined }), {
+      provider: "openai",
+      model: "gpt-5.6-sol",
+      apiToken: "azure-api-token",
+      apiUrl: "https://example.cognitiveservices.azure.com/openai/v1",
+    }, INITIATOR);
+
+    expect(handle.model.api).toBe("openai-responses");
+    expect(handle.model.contextWindow).toBe(1_050_000);
+    expect(handle.model.maxTokens).toBe(128_000);
+
+    const request = await captureRequest(handle);
+    expect(request.url).toBe(
+        "https://example.cognitiveservices.azure.com/openai/v1/responses");
+    expect(JSON.parse(request.body).reasoning).toMatchObject({ effort: "max" });
+  }, 15000);
+
+  it("retains medium reasoning effort for other OpenAI Responses models", async () => {
+    const handle = getModel(env({ CF_AI_GATEWAY: undefined }), {
+      provider: "openai",
+      model: "gpt-5.2",
+      apiToken: "direct-api-token",
+    }, INITIATOR);
+
+    const request = await captureRequest(handle);
+    expect(JSON.parse(request.body).reasoning).toMatchObject({ effort: "medium" });
+  }, 15000);
+
   it("preserves gadget automation metadata", async () => {
     const handle = getModel(env(), ANTHROPIC_CONFIG, GADGET_INITIATOR, {
       metadata: { source: "thread-title", gadgetId: "gadget-456", chatId: 8 },
