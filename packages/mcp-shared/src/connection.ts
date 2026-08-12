@@ -12,7 +12,9 @@ import {
   McpCallNotDispatchedError,
   McpClient,
   McpSessionExpiredError,
+  type McpToolFilter,
   type ToolCatalog,
+  type ToolIndex,
 }
   from "./client.js";
 import { fetchOptions, type InsecureEnv } from "./fetch.js";
@@ -180,8 +182,26 @@ export async function withClient<T>(
 // Lists an endpoint's tools, bounded by `MAX_TOOLS_PER_SERVER`. Reports whether a cap cut the
 // listing short, since callers infer what the endpoint is from what it does and does not offer.
 export async function fetchTools(
-  env: ConnectionEnv, account: ConnectionAccount, endpoint: string,
+  env: ConnectionEnv,
+  account: ConnectionAccount,
+  endpoint: string,
+  include?: McpToolFilter,
 ): Promise<ToolCatalog> {
   return withClient(env, account, endpoint,
-    client => client.listTools(MAX_TOOLS_PER_SERVER));
+    client => client.listTools(MAX_TOOLS_PER_SERVER, include));
+}
+
+/**
+ * Surveys an endpoint's tools without retaining schemas or descriptions, so `maxTools` can be far
+ * larger than a catalog's. Entries are not tool definitions; see `IndexedTool`.
+ */
+export async function fetchToolIndex(
+  env: ConnectionEnv,
+  account: ConnectionAccount,
+  endpoint: string,
+  maxTools: number,
+  include?: McpToolFilter,
+): Promise<ToolIndex> {
+  return withClient(env, account, endpoint,
+    client => client.listToolIndex(maxTools, include));
 }
