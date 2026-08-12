@@ -12,7 +12,7 @@
   },
   "scripts": {
     "build": "tsc --singleThreaded",
-    "build:watch": "tsc --watch",
+    "build:watch": "tsc --singleThreaded --watch",
     "clean": "rm -rf dist",
     "test": "vitest run",
     "test:watch": "vitest"

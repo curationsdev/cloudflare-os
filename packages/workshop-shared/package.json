@@ -34,7 +34,7 @@
   },
   "scripts": {
     "build": "tsc --singleThreaded",
-    "dev": "tsc --watch",
+    "dev": "tsc --singleThreaded --watch",
     "clean": "rm -rf dist"
   },
   "dependencies": {
