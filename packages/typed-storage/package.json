@@ -11,7 +11,7 @@
     }
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc --singleThreaded",
     "build:watch": "tsc --watch",
     "clean": "rm -rf dist",
     "test": "vitest run",

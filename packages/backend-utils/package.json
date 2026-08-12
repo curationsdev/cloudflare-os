@@ -22,7 +22,7 @@
     }
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc --singleThreaded",
     "clean": "rm -rf dist",
     "test": "vitest run",
     "test:watch": "vitest"

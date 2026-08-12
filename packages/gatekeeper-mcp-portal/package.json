@@ -7,7 +7,7 @@
     "dev": "echo \"run 'pnpm dev-server' in the root directory instead\" >&2 && exit 1",
     "build:configurator": "node ../../scripts/build-gatekeeper-configurator.mjs .",
     "deploy": "pnpm run build:configurator && wrangler deploy",
-    "build": "pnpm run build:configurator && tsc",
+    "build": "pnpm run build:configurator && tsc --singleThreaded",
     "clean": "rm -rf dist src/generated",
     "test": "vitest run"
   },

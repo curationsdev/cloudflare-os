@@ -33,7 +33,7 @@
     }
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc --singleThreaded",
     "dev": "tsc --watch",
     "clean": "rm -rf dist"
   },
