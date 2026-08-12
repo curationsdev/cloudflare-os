@@ -9,7 +9,7 @@
     }
   },
   "scripts": {
-    "build": "tsc --singleThreaded",
+    "build": "tsc",
     "clean": "rm -rf dist",
     "test": "vitest run --passWithNoTests"
   },

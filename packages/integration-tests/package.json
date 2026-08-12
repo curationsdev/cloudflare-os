@@ -9,7 +9,7 @@
     "./rpc-client": "./src/rpc-client.ts"
   },
   "scripts": {
-    "build": "tsc --singleThreaded --noEmit",
+    "build": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
   },

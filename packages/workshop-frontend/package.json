@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --singleThreaded && vite build",
+    "build": "tsc && vite build",
     "test": "vitest run",
     "preview": "vite preview",
     "clean": "rm -rf dist"

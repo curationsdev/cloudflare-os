@@ -31,7 +31,7 @@
     "./util": "./src/util.ts"
   },
   "scripts": {
-    "build": "tsc --singleThreaded && tsc --singleThreaded -p tsconfig.test.json",
+    "build": "tsc && tsc -p tsconfig.test.json",
     "clean": "rm -rf dist",
     "test": "vitest run"
   },

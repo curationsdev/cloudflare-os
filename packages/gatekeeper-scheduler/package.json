@@ -8,8 +8,8 @@
     "deploy": "pnpm run build:app && wrangler deploy",
     "build:app": "node build-app.mjs",
     "build:app:watch": "node build-app.mjs --watch",
-    "typecheck:app": "tsc --singleThreaded -p tsconfig.app.json && tsc --singleThreaded -p tsconfig.vite.json",
-    "build": "pnpm run typecheck:app && pnpm run build:app && tsc --singleThreaded",
+    "typecheck:app": "tsc -p tsconfig.app.json && tsc -p tsconfig.vite.json",
+    "build": "pnpm run typecheck:app && pnpm run build:app && tsc",
     "test": "vitest run && vitest run -c vitest.app.config.ts",
     "clean": "rm -rf dist"
   },
