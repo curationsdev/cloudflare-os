@@ -5,7 +5,10 @@ packages:
 # needing to hand edit a bunch of different package.json files.
 catalog:
   '@cloudflare/vitest-pool-workers': ^0.18.8
-  typescript: ^5.9.3
+  # Exact: TypeScript 7 (tsgo). Type-checking runs on the native compiler. Build-time
+  # transpilers that need the 5.x compiler API (scripts/build-gatekeeper-configurator.mjs)
+  # use the root "typescript5" npm alias instead.
+  typescript: 7.0.2
   # Exact, not ranged: the transform has to stay on esbuild. Oxc does not lower the Stage-3
   # decorators capnweb-validate's `@validateRpc()` relies on (cloudflare/workers-sdk#12626).
   vite: 7.3.6

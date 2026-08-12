@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import ts from "typescript";
+// typescript6 = npm:typescript@6.0.3: this test drives the JS compiler API, which the
+// TypeScript 7 package does not ship. The workspace "typescript" (tsgo) only type-checks.
+import ts from "typescript6";
 import { MCP_BASE_TYPES } from "../src/base-types.js";
 import { generateSessionTypes, sessionTypeName, } from "../src/schema-to-ts.js";
 import { classifyTool } from "../src/tools.js";

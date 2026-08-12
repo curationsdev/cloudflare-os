@@ -16,11 +16,10 @@ export default defineConfig({
     },
     plugins: ['typescript', 'unicorn', 'oxc', 'import'],
     options: {
-      // Note: type-aware linting is intentionally not enabled. The type-aware engine
-      // uses tsgo (TypeScript 7), and three packages do not type-check under it:
-      // workshop-frontend, integration-tests and workshop-backend blow past tsgo's
-      // instantiation depth on capnweb's recursive Stub/Stubify types (TS2321/TS2589).
-      // Full type safety is still enforced by `tsc` via the `build` script.
+      // Note: type-aware linting is intentionally not enabled yet. Its former blocker is
+      // gone (capnweb 0.11 fixed the tsgo instantiation-depth errors, and `tsc` here IS
+      // tsgo now), but turning it on is a separate evaluation. Full type safety is still
+      // enforced by `tsc` via the `build` script.
       typeAware: false,
     },
     env: {
