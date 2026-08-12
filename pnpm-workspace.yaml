@@ -6,8 +6,9 @@ packages:
 catalog:
   '@cloudflare/vitest-pool-workers': ^0.18.8
   # Exact: TypeScript 7 (tsgo). Type-checking runs on the native compiler. Build-time
-  # transpilers that need the 5.x compiler API (scripts/build-gatekeeper-configurator.mjs)
-  # use the root "typescript5" npm alias instead.
+  # transpilers that need the JS compiler API (scripts/build-gatekeeper-configurator.mjs)
+  # use the root "typescript6" npm alias instead; capnweb-validate gets its compiler via
+  # the .pnpmfile.cjs hook.
   typescript: 7.0.2
   # Exact, not ranged: the transform has to stay on esbuild. Oxc does not lower the Stage-3
   # decorators capnweb-validate's `@validateRpc()` relies on (cloudflare/workers-sdk#12626).
