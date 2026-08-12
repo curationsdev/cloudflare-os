@@ -11,6 +11,18 @@ import CAPNWEB_BUNDLE from 'capnweb?raw'
 
 let CAPNWEB_BUNDLE_ANNOTATED = `//# sourceURL=jsrpc.js\n${CAPNWEB_BUNDLE}`
 
+// btoa() rejects anything outside Latin-1, and the capnweb bundle is UTF-8 (0.11 has a U+2212
+// in a comment). The data: URL declares charset=utf-8, so encode the actual UTF-8 bytes.
+// Chunked to keep String.fromCharCode() off the argument-count limit for the ~200 kB bundle.
+function base64EncodeUtf8(text: string): string {
+  let bytes = new TextEncoder().encode(text)
+  let binary = ''
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
+  }
+  return btoa(binary)
+}
+
 // Unfortunately, we will have to embed the code as a data: URL, because our iframe is totally
 // sandboxed. Even more unfortunately, since it's a module which we need to import from, we can't
 // use the data URL as a <script> tag's source. Instead, we have to use it in an import statement.
@@ -21,7 +33,7 @@ let CAPNWEB_BUNDLE_ANNOTATED = `//# sourceURL=jsrpc.js\n${CAPNWEB_BUNDLE}`
 // In any case, we'll prefix the gadget code with this prefix which imports the Cap'n Web library
 // (from a massive data URL) and sets up the RPC connection to the parent.
 let INJECTED_CODE_PREFIX = encodeURIComponent(String.raw`//# sourceURL=client.js
-import { RpcTarget, RpcStub, newMessagePortRpcSession } from "data:text/javascript;charset=utf-8;base64,${btoa(CAPNWEB_BUNDLE_ANNOTATED)}";
+import { RpcTarget, RpcStub, newMessagePortRpcSession } from "data:text/javascript;charset=utf-8;base64,${base64EncodeUtf8(CAPNWEB_BUNDLE_ANNOTATED)}";
 
 let gadget;  // RPC stub to the gadget's server-side Durable Object.
 {
