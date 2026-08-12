@@ -16,10 +16,13 @@ export default defineConfig({
     },
     plugins: ['typescript', 'unicorn', 'oxc', 'import'],
     options: {
-      // Note: type-aware linting is intentionally not enabled yet. Its former blocker is
-      // gone (capnweb 0.11 fixed the tsgo instantiation-depth errors, and `tsc` here IS
-      // tsgo now), but turning it on is a separate evaluation. Full type safety is still
-      // enforced by `tsc` via the `build` script.
+      // Note: type-aware linting is intentionally not enabled yet. Running it was impossible
+      // until capnweb 0.11 (the engine is tsgo, and three packages blew its instantiation
+      // depth), so these rules have never run here. Enabling them is its own change: triage
+      // the first run's findings, decide a `no-floating-promises` policy (RPC promise
+      // pipelining deliberately leaves promises unawaited, so the default rule flags idiomatic
+      // code), and budget for the tsgo pass every lint run would add on top of today's ~1s.
+      // Full type safety is still enforced by `tsc` via the `build` script.
       typeAware: false,
     },
     env: {
