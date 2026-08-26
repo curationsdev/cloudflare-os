@@ -176,6 +176,18 @@ describe('GadgetUI RPC recovery', () => {
     return child
   }
 
+  it('allows script-handled forms while blocking form navigation', async () => {
+    const gadget = fakeGadget('forms', 'document.body.textContent = "forms"')
+    await act(async () => {
+      root.render(<GadgetUI gadget={gadget.stub} height="100px" />)
+    })
+    await vi.waitFor(() => expect(container.querySelector('iframe')).not.toBeNull())
+    const iframe = container.querySelector('iframe')!
+
+    expect(iframe.getAttribute('sandbox')?.split(/\s+/)).toContain('allow-forms')
+    expect(iframe.srcdoc).toContain("form-action 'none'")
+  })
+
   it('keeps the iframe while redirecting calls to the replacement gadget client', async () => {
     const first = fakeGadget('first', 'document.body.textContent = "first"')
     await act(async () => {
