@@ -57,14 +57,13 @@ try {
   Window.prototype.open = blockedOpen;
 } catch {}
 
-// Forward Escape key presses to the parent frame. The sandboxed iframe captures keydown events
-// when it has focus, so the parent never sees them. The workshop UI uses Escape to exit fullscreen
-// gadget mode, so forward it explicitly.
+// Forward unhandled Escape key presses to the parent frame. Gadget code gets the capture and
+// target phases first, so an internal dialog can prevent the fullscreen exit.
 window.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
+  if (event.key === 'Escape' && !event.defaultPrevented) {
     window.parent.postMessage({ type: 'escape' }, '*');
   }
-}, true);
+});
 
 window.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) {
@@ -497,7 +496,7 @@ function GadgetUISession({ gadget, height, reloadTrigger, isVisible = true, chat
           height: '100%',
           border: 'none'
         }}
-        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+        sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
         title="Gadget UI"
       />
     </div>
