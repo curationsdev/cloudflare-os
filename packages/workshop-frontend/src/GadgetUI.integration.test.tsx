@@ -188,6 +188,44 @@ describe('GadgetUI RPC recovery', () => {
     expect(iframe.srcdoc).toContain("form-action 'none'")
   })
 
+  it('lets gadget code consume Escape before forwarding it to the fullscreen host', async () => {
+    const gadget = fakeGadget('escape', 'document.body.textContent = "escape"')
+    await act(async () => {
+      root.render(<GadgetUI gadget={gadget.stub} height="100px" />)
+    })
+    await vi.waitFor(() => expect(container.querySelector('iframe')).not.toBeNull())
+    const iframe = container.querySelector('iframe')!
+    const decoded = decodeURIComponent(iframe.srcdoc)
+    const escapeBridge = decoded.slice(
+      decoded.indexOf("window.addEventListener('keydown'"),
+      decoded.indexOf("window.addEventListener('click'"),
+    )
+
+    expect(escapeBridge).toContain(
+      "if (event.key === 'Escape' && !event.defaultPrevented)",
+    )
+    expect(escapeBridge).not.toMatch(/\},\s*true\);/)
+
+    const eventTarget = new EventTarget()
+    const postMessage = vi.fn<(message: unknown, targetOrigin: string) => void>()
+    const testWindow = {
+      addEventListener: eventTarget.addEventListener.bind(eventTarget),
+      parent: { postMessage },
+    }
+    Function('window', escapeBridge)(testWindow)
+
+    const handledEscape = new Event('keydown', { cancelable: true })
+    Object.defineProperty(handledEscape, 'key', { value: 'Escape' })
+    handledEscape.preventDefault()
+    eventTarget.dispatchEvent(handledEscape)
+    expect(postMessage).not.toHaveBeenCalled()
+
+    const unhandledEscape = new Event('keydown', { cancelable: true })
+    Object.defineProperty(unhandledEscape, 'key', { value: 'Escape' })
+    eventTarget.dispatchEvent(unhandledEscape)
+    expect(postMessage).toHaveBeenCalledWith({ type: 'escape' }, '*')
+  })
+
   it('keeps the iframe while redirecting calls to the replacement gadget client', async () => {
     const first = fakeGadget('first', 'document.body.textContent = "first"')
     await act(async () => {
